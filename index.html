@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="دورات تدريبية احترافية في الطاقة الشمسية، الهندسة الكهربائية، التحكم، الحاسوب واللغات. سجل الآن عبر الواتساب.">
+  <meta name="keywords" content="كورسات, تدريب, طاقة شمسية, هندسة, كهرباء, تحكم, سودان">
+  <meta name="author" content="Courses Gallery">
+  <meta property="og:title" content="Courses Gallery - دورات تدريبية احترافية">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0a66c2">
+  <title>Courses Gallery · دورات تدريبية احترافية</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #ffffff;
+      color: #0b1e33;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    
+    body.dark-mode .sticky-header {
+      background: rgba(15, 23, 42, 0.94);
+      border-bottom-color: rgba(56, 189, 248, 0.15);
+    }
+    
+    body.dark-mode .course-card,
+    body.dark-mode .testimonial-card {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    
+    body.dark-mode .course-name,
+    body.dark-mode .testimonial-text {
+      color: #f1f5f9;
+    }
+    
+    body.dark-mode .course-price {
+      color: #38bdf8;
+    }
+    
+    body.dark-mode .hero h1,
+    body.dark-mode .logo,
+    body.dark-mode .wa-text,
+    body.dark-mode .testimonials-title {
+      color: #f8fafc;
+    }
+    
+    body.dark-mode .hero .subtitle {
+      color: #94a3b8;
+    }
+    
+    body.dark-mode .enroll-btn {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+    
+    body.dark-mode .enroll-btn:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    body.dark-mode .testimonial-author {
+      color: #94a3b8;
+    }
+
+    /* STICKY HEADER */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(10, 102, 194, 0.1);
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 16px rgba(0, 30, 60, 0.02);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 650;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      color: #0a66c2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .course-count {
+      background: #0a66c2;
+      color: white;
+      padding: 0.25rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-left: 8px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dark-mode-toggle {
+      background: transparent;
+      border: 1.5px solid #0a66c2;
+      color: #0a66c2;
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dark-mode-toggle:hover {
+      background: #0a66c2;
+      color: white;
+    }
+
+    body.dark-mode .dark-mode-toggle {
+      border-color: #fbbf24;
+      color: #fbbf24;
+    }
+
+    body.dark-mode .dark-mode-toggle:hover {
+      background: #fbbf24;
+      color: #0f172a;
+    }
+
+    .header-browse {
+      background: transparent;
+      border: 1.8px solid #0a66c2;
+      color: #0a66c2;
+      padding: 0.55rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .header-browse:hover {
+      background: #0a66c2;
+      color: white;
+      box-shadow: 0 10px 18px -8px rgba(10, 102, 194, 0.3);
+    }
+
+    /* main container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* HERO with stats */
+    .hero {
+      padding: 3rem 0 2rem;
+      text-align: center;
+      animation: fadeUp 0.7s ease-out;
+    }
+
+    .hero h1 {
+      font-size: 3.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0a1e2f;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero .subtitle {
+      font-size: 1.3rem;
+      color: #385e7e;
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    /* Stats row */
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin: 1.5rem 0 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f7ff;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+
+    body.dark-mode .stat-item {
+      background: #1e293b;
+    }
+
+    .stat-item i {
+      color: #0a66c2;
+      font-size: 1.3rem;
+    }
+
+    body.dark-mode .stat-item i {
+      color: #38bdf8;
+    }
+
+    .btn-primary {
+      background: #0a66c2;
+      color: white;
+      border: none;
+      padding: 0.95rem 3rem;
+      border-radius: 60px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      box-shadow: 0 12px 20px -10px rgba(10, 102, 194, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.25s, background 0.2s;
+      border: 1px solid #0a66c2;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: #074b94;
+      box-shadow: 0 18px 28px -12px rgba(10, 102, 194, 0.45);
+      transform: translateY(-3px);
+    }
+
+    /* ========== TESTIMONIALS SECTION ========== */
+    .testimonials-section {
+      padding: 3rem 0 2rem;
+      margin: 1rem 0;
+    }
+
+    .testimonials-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .testimonials-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a1e2f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .testimonials-title i {
+      color: #f59e0b;
+      font-size: 1.8rem;
+    }
+
+    .slider-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .slider-btn {
+      background: white;
+      border: 1px solid #dbe7f2;
+      color: #0a66c2;
+      width: 44px;
+      height: 44px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.dark-mode .slider-btn {
+      background: #1e293b;
+      border-color: #334155;
+      color: #38bdf8;
+    }
+
+    .slider-btn:hover {
+      background: #0a66c2;
+      color: white;
+      border-color: #0a66c2;
+    }
+
+    body.dark-mode .slider-btn:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .testimonials-slider {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 0.5rem 0.5rem 1.5rem;
+    }
+
+    .testimonials-slider::-webkit-scrollbar {
+      display: none;
+    }
+
+    .testimonial-card {
+      min-width: 320px;
+      max-width: 380px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 8px 28px rgba(0, 40, 80, 0.04);
+      border: 1px solid #e7eef6;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 36px -12px rgba(10, 102, 194, 0.12);
+      border-color: #b8d2f0;
+    }
+
+    .testimonial-rating {
+      margin-bottom: 1.2rem;
+    }
+
+    .testimonial-rating i {
+      color: #fbbf24;
+      margin-right: 4px;
+      font-size: 1rem;
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    body.dark-mode .testimonial-text {
+      color: #cbd5e1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #0a66c2, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .author-info h4 {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #0a1e2f;
+    }
+
+    body.dark-mode .author-info h4 {
+      color: #f1f5f9;
+    }
+
+    .author-info span {
+      font-size: 0.85rem;
+      color: #5e7e9c;
+    }
+
+    body.dark-mode .author-info span {
+      color: #94a3b8;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 1.5rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 10px;
+      background: #cbd5e1;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: #0a66c2;
+    }
+
+    body.dark-mode .dot {
+      background: #475569;
+    }
+
+    body.dark-mode .dot.active {
+      background: #38bdf8;
+    }
+
+    /* Tabs & Search */
+    .courses-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1rem 0 2rem;
+      gap: 1rem;
+    }
+
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      background: #f8fafc;
+      border-radius: 48px;
+      padding: 0.4rem 0.4rem 0.4rem 1.2rem;
+      border: 1px solid #dbe7f2;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    body.dark-mode .search-wrapper {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    .search-wrapper i {
+      color: #5e7e9c;
+    }
+
+    .search-wrapper input {
+      border: none;
+      background: transparent;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      width: 100%;
+      outline: none;
+      color: inherit;
+    }
+
+    .search-wrapper button {
+      background: #0a66c2;
+      border: none;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .filter-select {
+      padding: 0.7rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #dbe7f2;
+      background: white;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+
+    body.dark-mode .filter-select {
+      background: #1e293b;
+      border-color: #334155;
+      color: white;
+    }
+
+    /* Tabs */
+    .tabs-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.7rem 1.3rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #4a627a;
+      cursor: pointer;
+      border-radius: 30px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: #0a66c2;
+      color: white;
+    }
+
+    body.dark-mode .tab-btn {
+      color: #94a3b8;
+    }
+
+    body.dark-mode .tab-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    /* courses grid */
+    .courses-section {
+      padding: 1.2rem 0 2rem;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem 1.8rem;
+    }
+
+    /* CARD */
+    .course-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2rem 1.5rem 1.8rem;
+      box-shadow: 0 8px 28px rgba(0, 40, 80, 0.04), 0 2px 8px rgba(0,0,0,0.01);
+      border: 1px solid #e7eef6;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      animation: cardFade 0.6s ease backwards;
+      animation-delay: calc(var(--i,0) * 0.02s);
+    }
+
+    .course-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 30px 40px -16px rgba(10, 102, 194, 0.16), 0 10px 20px -8px rgba(0, 35, 70, 0.06);
+      border-color: #b8d2f0;
+    }
+
+    /* Badges */
+    .course-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #ff4757;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 4px 8px rgba(255,71,87,0.2);
+      z-index: 2;
+    }
+
+    .badge-new {
+      background: #10b981;
+    }
+
+    .badge-popular {
+      background: #f59e0b;
+    }
+
+    .course-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: #0b1f33;
+      margin: 0.5rem 0 0.5rem;
+      padding-right: 20px;
+    }
+
+    .course-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a66c2;
+      margin: 0.6rem 0 1.6rem;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .course-price::after {
+      content: " ج.س";
+      font-size: 1rem;
+      font-weight: 500;
+      margin-left: 6px;
+      color: #2d577c;
+    }
+
+    body.dark-mode .course-price::after {
+      color: #94a3b8;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .enroll-btn {
+      background: transparent;
+      border: 1.8px solid #0a66c2;
+      color: #0a66c2;
+      padding: 0.75rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      flex: 1;
+      text-align: center;
+    }
+
+    .enroll-btn:hover {
+      background: #0a66c2;
+      color: white;
+      box-shadow: 0 12px 16px -10px #0a66c2;
+      border-color: #0a66c2;
+    }
+
+    .share-btn {
+      background: transparent;
+      border: 1.8px solid #25D366;
+      color: #25D366;
+      width: 44px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .share-btn:hover {
+      background: #25D366;
+      color: white;
+    }
+
+    /* WHATSAPP SECTION */
+    .whatsapp-section {
+      padding: 2.5rem 0 4.5rem;
+      border-top: 1px solid #e2ecf9;
+      margin-top: 1rem;
+    }
+
+    .wa-container {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .wa-text {
+      font-size: 1.35rem;
+      font-weight: 450;
+      color: #1c3f5c;
+      margin-bottom: 1.5rem;
+    }
+
+    /* WhatsApp button with gentle pulse */
+    .wa-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #25D366;
+      color: white;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 1.1rem 2.6rem;
+      border-radius: 60px;
+      box-shadow: 0 16px 28px -10px rgba(37, 211, 102, 0.4);
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      animation: gentlePulse 3s infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 16px 28px -10px rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 22px 36px -8px rgba(37, 211, 102, 0.7); }
+    }
+
+    .wa-button:hover {
+      background: #20b859;
+      transform: scale(1.02) translateY(-3px);
+      animation: none;
+      box-shadow: 0 24px 32px -12px #1da15a;
+    }
+
+    /* ========== FLOATING WHATSAPP BUTTON ========== */
+    .floating-wa {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      z-index: 40;
+      animation: floatPulse 2s infinite;
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3); }
+      50% { transform: scale(1.08); box-shadow: 0 16px 28px rgba(37, 211, 102, 0.5); }
+    }
+
+    .floating-wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      color: white;
+      border-radius: 60px;
+      font-size: 2rem;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 2px solid rgba(255,255,255,0.3);
+      position: relative;
+    }
+
+    .floating-wa-btn:hover {
+      transform: scale(1.1);
+      background: #20b859;
+      box-shadow: 0 16px 32px rgba(37, 211, 102, 0.6);
+      animation: none;
+    }
+
+    .floating-wa-tooltip {
+      position: absolute;
+      left: 75px;
+      background: #1e293b;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .floating-wa-btn:hover .floating-wa-tooltip {
+      opacity: 1;
+      visibility: visible;
+      left: 70px;
+    }
+
+    body.dark-mode .floating-wa-tooltip {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #0a66c2;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 8px 18px rgba(10,102,194,0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      z-index: 30;
+      font-size: 1.3rem;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: #074b94;
+      transform: translateY(-4px);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardFade {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .container { padding: 0 1.2rem; }
+      .sticky-header { padding: 0.7rem 1.2rem; }
+      .logo { font-size: 1.3rem; }
+      .hero h1 { font-size: 2.7rem; }
+      .hero-stats { gap: 1rem; }
+      .stat-item { padding: 0.4rem 1rem; font-size: 0.9rem; }
+      .testimonials-title { font-size: 1.5rem; }
+      .testimonial-card { min-width: 280px; }
+      .tabs-container { justify-content: center; }
+      .tab-btn { padding: 0.5rem 1rem; font-size: 0.85rem; }
+      .courses-controls { flex-direction: column; align-items: stretch; }
+      .search-wrapper { max-width: 100%; }
+      .floating-wa { bottom: 20px; left: 20px; }
+      .floating-wa-btn { width: 55px; height: 55px; font-size: 1.8rem; }
+      .back-to-top { bottom: 20px; right: 20px; }
+    }
+
+    html { scroll-behavior: smooth; }
+    a { text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- Sticky header with counter & dark mode -->
+<header class="sticky-header">
+  <div class="logo">
+    <i class="fas fa-bolt"></i> 
+    <span>COURSES GALLERY</span>
+    <span class="course-count" id="courseCount">34 كورس</span>
+  </div>
+  <div class="header-controls">
+    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع الليلي">
+      <i class="fas fa-moon"></i>
+    </button>
+    <button class="header-browse" onclick="document.getElementById('coursesGrid').scrollIntoView({behavior:'smooth'})">
+      تصفح <i class="fas fa-arrow-down"></i>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO with stats -->
+  <section class="hero">
+    <div class="container">
+      <h1>Courses Gallery</h1>
+      <div class="subtitle">Explore our professional training courses</div>
+      <div class="hero-stats">
+        <div class="stat-item"><i class="fas fa-users"></i> +50,000 متدرب حول العالم</div>
+        <div class="stat-item"><i class="fas fa-book-open"></i> 34 كورس</div>
+        <div class="stat-item"><i class="fas fa-star"></i> تقييم 4.9</div>
+      </div>
+      <button class="btn-primary" onclick="document.getElementById('coursesGrid').scrollIntoView({behavior:'smooth'})">
+        Browse Courses <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS SECTION ========== -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="testimonials-header">
+        <div class="testimonials-title">
+          <i class="fas fa-star"></i>
+          <span>آراء المتدربين</span>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="prevTestimonial"><i class="fas fa-chevron-right"></i></button>
+          <button class="slider-btn" id="nextTestimonial"><i class="fas fa-chevron-left"></i></button>
+        </div>
+      </div>
+      
+      <div class="testimonials-slider" id="testimonialsSlider">
+        <!-- سيتم حقنها عبر JavaScript -->
+      </div>
+      
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </section>
+
+  <!-- Tabs + Search + Filter -->
+  <section class="courses-section" id="coursesGrid">
+    <div class="container">
+      <!-- Tabs -->
+      <div class="tabs-container" id="tabsContainer">
+        <button class="tab-btn active" data-cat="all">الكل</button>
+        <button class="tab-btn" data-cat="solar">☀️ طاقة شمسية</button>
+        <button class="tab-btn" data-cat="power">⚡ هندسة كهربائية</button>
+        <button class="tab-btn" data-cat="control">🎛️ تحكم</button>
+        <button class="tab-btn" data-cat="general">🏢 عامة</button>
+        <button class="tab-btn" data-cat="english">🇬🇧 لغة إنجليزية</button>
+        <button class="tab-btn" data-cat="computer">💻 حاسوب</button>
+      </div>
+
+      <!-- Search & filter -->
+      <div class="courses-controls">
+        <div class="search-wrapper">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="ابحث عن كورس...">
+          <button id="clearSearch"><i class="fas fa-times"></i></button>
+        </div>
+        <select class="filter-select" id="priceFilter">
+          <option value="all">كل الأسعار</option>
+          <option value="low">أقل من 6000 ج.س</option>
+          <option value="mid">6000 - 10000 ج.س</option>
+          <option value="high">أكثر من 10000 ج.س</option>
+        </select>
+      </div>
+
+      <!-- Grid container -->
+      <div class="courses-grid" id="courseGridContainer"></div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP CATALOG -->
+  <section class="whatsapp-section">
+    <div class="container wa-container">
+      <div class="wa-text">
+        <i class="fas fa-catalog"></i>
+        لمزيد من المعلومات يمكنك الدخول إلى كتلوج الكورسات
+      </div>
+      <a href="https://wa.me/message/ZKYCYJQEHCU5I1" target="_blank" rel="noopener noreferrer" class="wa-button">
+        <i class="fab fa-whatsapp"></i> 
+        <span>WhatsApp Catalog</span>
+        <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.9rem;"></i>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- Floating WhatsApp Button -->
+<div class="floating-wa">
+  <a href="https://wa.me/249126940906?text=مرحباً، لدي استفسار حول الكورسات المتاحة" target="_blank" class="floating-wa-btn">
+    <i class="fab fa-whatsapp"></i>
+    <span class="floating-wa-tooltip">تحدث معنا واتساب</span>
+  </a>
+</div>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  (function() {
+    // ---------- بيانات الكورسات ----------
+    const coursesData = [
+      { name: "برمجة الإنفرترات السكنية", price: 8000, cat: "solar", badge: null },
+      { name: "الحسابات اليدوية للنظام الشمسي", price: 5000, cat: "solar", badge: "new" },
+      { name: "تصميم أنظمة الطاقة الشمسية", price: 5000, cat: "solar", badge: "popular" },
+      { name: "احتراف برنامج PVSyst", price: 15000, cat: "solar", badge: "hot" },
+      { name: "بطاريات الليثيوم وربط التوازي", price: 12000, cat: "solar", badge: "popular" },
+      { name: "برمجة الإنفرترات الزراعية", price: 12000, cat: "solar", badge: null },
+      { name: "Electrical ETAP 12.6", price: 5000, cat: "power", badge: null },
+      { name: "Electrical NEPLAN", price: 5000, cat: "power", badge: null },
+      { name: "Electrical Power World", price: 5000, cat: "power", badge: "new" },
+      { name: "الحمايات الكهربائية", price: 5000, cat: "power", badge: null },
+      { name: "تحسين معامل القدرة", price: 8000, cat: "power", badge: null },
+      { name: "الرسم التنفيذي الكهربائي", price: 10000, cat: "power", badge: "hot" },
+      { name: "أنظمة التيار الخفيف", price: 25000, cat: "power", badge: "popular" },
+      { name: "مفاتيح الجهد المتوسط والمنخفض", price: 15000, cat: "power", badge: null },
+      { name: "الكلاسيك كنترول", price: 5000, cat: "control", badge: null },
+      { name: "تحكم مبرمج 1", price: 5000, cat: "control", badge: null },
+      { name: "تحكم مبرمج 2", price: 5000, cat: "control", badge: "new" },
+      { name: "شاشات تحكم HMI", price: 5000, cat: "control", badge: null },
+      { name: "مغيرات السرعة VFD", price: 5000, cat: "control", badge: null },
+      { name: "التحكم الإشرافي SCADA", price: 5000, cat: "control", badge: "popular" },
+      { name: "كاميرات المراقبة CCTV", price: 5000, cat: "general", badge: null },
+      { name: "الصحة والسلامة المهنية OSHA", price: 5000, cat: "general", badge: null },
+      { name: "AutoCAD 2D", price: 5000, cat: "general", badge: "new" },
+      { name: "Let's Go Series", price: 5000, cat: "english", badge: null },
+      { name: "Power English Series", price: 5000, cat: "english", badge: "popular" },
+      { name: "Speakout Series", price: 5000, cat: "english", badge: null },
+      { name: "أساسيات الويندوز", price: 5000, cat: "computer", badge: null },
+      { name: "الإكسل المتقدم", price: 5000, cat: "computer", badge: "hot" },
+      { name: "حزمة الأوفيس (4 برامج)", price: 15000, cat: "computer", badge: "popular" }
+    ];
+
+    // ---------- بيانات الشهادات ----------
+    const testimonials = [
+      { rating: 5, text: "من أفضل الكورسات اللي حضرتها! شرح ممتاز وتطبيق عملي. أنصح به بشدة لكل مهتم بالطاقة الشمسية.", author: "أحمد محمد", role: "مهندس كهرباء", avatar: "أ.م" },
+      { rating: 5, text: "كورس PVSyst فتح لي آفاق جديدة في تصميم الأنظمة. المدرب محترف والمادة العلمية قوية جداً.", author: "سارة علي", role: "مصممة أنظمة شمسية", avatar: "س.ع" },
+      { rating: 4, text: "كورس الحمايات الكهربائية كان شامل ومرتب. استفدت كثيراً في مشاريع عملي.", author: "محمد عمر", role: "فني كهرباء", avatar: "م.ع" },
+      { rating: 5, text: "أساسيات الويندوز والإكسل المتقدم ساعدتني أطور مهاراتي بشكل كبير. شكراً لفريق العمل!", author: "نورة خالد", role: "موظفة إدارية", avatar: "ن.خ" },
+      { rating: 5, text: "الكورسات متنوعة والأسعار مناسبة جداً. تجربة تعليمية رائعة بكل المقاييس.", author: "خالد يوسف", role: "طالب هندسة", avatar: "خ.ي" },
+      { rating: 5, text: "منهج Let's Go ممتاز لتعليم الأطفال. ابني تحسن مستواه في الانجليزي بشكل ملحوظ.", author: "ريم حسن", role: "معلمة", avatar: "ر.ح" }
+    ];
+
+    // رقم الواتساب مع رمز الدولة +249
+    const whatsappNumber = '249126940906';
+
+    // ========== TESTIMONIALS SLIDER ==========
+    const slider = document.getElementById('testimonialsSlider');
+    const dotsContainer = document.getElementById('sliderDots');
+    const prevBtn = document.getElementById('prevTestimonial');
+    const nextBtn = document.getElementById('nextTestimonial');
+    
+    let currentSlide = 0;
+
+    function renderTestimonials() {
+      slider.innerHTML = '';
+      dotsContainer.innerHTML = '';
+      
+      testimonials.forEach((t, idx) => {
+        const card = document.createElement('div');
+        card.className = 'testimonial-card';
+        card.innerHTML = `
+          <div class="testimonial-rating">
+            ${Array(5).fill(0).map((_, i) => 
+              `<i class="fas fa-star" style="color: ${i < t.rating ? '#fbbf24' : '#cbd5e1'};"></i>`
+            ).join('')}
+          </div>
+          <div class="testimonial-text">"${t.text}"</div>
+          <div class="testimonial-author">
+            <div class="author-avatar">${t.avatar}</div>
+            <div class="author-info">
+              <h4>${t.author}</h4>
+              <span>${t.role}</span>
+            </div>
+          </div>
+        `;
+        slider.appendChild(card);
+        
+        const dot = document.createElement('span');
+        dot.className = `dot ${idx === 0 ? 'active' : ''}`;
+        dot.addEventListener('click', () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+      });
+      
+      updateDots();
+    }
+
+    function goToSlide(index) {
+      const cards = slider.children;
+      if (cards.length === 0) return;
+      const cardWidth = cards[0].offsetWidth + 32;
+      slider.scrollTo({ left: index * cardWidth, behavior: 'smooth' });
+      currentSlide = index;
+      updateDots();
+    }
+
+    function updateDots() {
+      const dots = dotsContainer.children;
+      const scrollPos = slider.scrollLeft;
+      const cardWidth = slider.children[0]?.offsetWidth + 32 || 300;
+      const activeIndex = Math.round(scrollPos / cardWidth);
+      
+      Array.from(dots).forEach((dot, i) => {
+        dot.classList.toggle('active', i === activeIndex);
+      });
+      currentSlide = activeIndex;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      const cardWidth = slider.children[0]?.offsetWidth + 32 || 300;
+      slider.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+      setTimeout(updateDots, 300);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const cardWidth = slider.children[0]?.offsetWidth + 32 || 300;
+      slider.scrollBy({ left: cardWidth, behavior: 'smooth' });
+      setTimeout(updateDots, 300);
+    });
+
+    slider.addEventListener('scroll', updateDots);
+    window.addEventListener('resize', updateDots);
+
+    // ========== COURSES GRID ==========
+    const grid = document.getElementById('courseGridContainer');
+    const searchInput = document.getElementById('searchInput');
+    const priceFilter = document.getElementById('priceFilter');
+    const clearSearch = document.getElementById('clearSearch');
+    const tabs = document.querySelectorAll('.tab-btn');
+    const courseCountSpan = document.getElementById('courseCount');
+    
+    let activeCat = 'all';
+    let searchTerm = '';
+    let priceRange = 'all';
+
+    courseCountSpan.textContent = `${coursesData.length} كورس`;
+
+    function renderCourses() {
+      let filtered = coursesData.filter(c => {
+        if (activeCat !== 'all' && c.cat !== activeCat) return false;
+        const price = c.price;
+        if (priceRange === 'low' && price >= 6000) return false;
+        if (priceRange === 'mid' && (price < 6000 || price > 10000)) return false;
+        if (priceRange === 'high' && price <= 10000) return false;
+        if (searchTerm && !c.name.toLowerCase().includes(searchTerm.toLowerCase())) return false;
+        return true;
+      });
+
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem;">😕 لا توجد نتائج مطابقة</div>`;
+        return;
+      }
+
+      filtered.forEach((course, idx) => {
+        const card = document.createElement('div');
+        card.className = 'course-card';
+        card.style.setProperty('--i', idx);
+
+        if (course.badge) {
+          const badge = document.createElement('span');
+          badge.className = `course-badge badge-${course.badge}`;
+          badge.textContent = course.badge === 'hot' ? '🔥 الأكثر طلباً' : course.badge === 'new' ? '✨ جديد' : '⭐ مميز';
+          card.appendChild(badge);
+        }
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'course-name';
+        nameEl.textContent = course.name;
+
+        const priceEl = document.createElement('div');
+        priceEl.className = 'course-price';
+        priceEl.textContent = course.price;
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        const enrollBtn = document.createElement('button');
+        enrollBtn.className = 'enroll-btn';
+        enrollBtn.textContent = 'Enroll Now';
+        enrollBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`مرحباً، أرغب في التسجيل في كورس: ${course.name}`)}`, '_blank');
+        });
+
+        const shareBtn = document.createElement('button');
+        shareBtn.className = 'share-btn';
+        shareBtn.innerHTML = '<i class="fab fa-whatsapp"></i>';
+        shareBtn.title = 'نسخ رابط الواتساب للكورس';
+        shareBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const msg = `شاهد هذا الكورس: ${course.name} - السعر: ${course.price} ج.س`;
+          navigator.clipboard?.writeText(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`);
+          alert('✅ تم نسخ رابط الواتساب للكورس');
+        });
+
+        actions.appendChild(enrollBtn);
+        actions.appendChild(shareBtn);
+        card.appendChild(nameEl);
+        card.appendChild(priceEl);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeCat = tab.dataset.cat;
+        renderCourses();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderCourses();
+    });
+
+    priceFilter.addEventListener('change', (e) => {
+      priceRange = e.target.value;
+      renderCourses();
+    });
+
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      searchTerm = '';
+      renderCourses();
+    });
+
+    // Dark mode
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const icon = darkToggle.querySelector('i');
+      icon.classList.toggle('fa-moon');
+      icon.classList.toggle('fa-sun');
+    });
+
+    // Back to top
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backBtn.classList.toggle('show', window.scrollY > 400);
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Initialize
+    renderTestimonials();
+    renderCourses();
+  })();
+</script>
+</body>
+</html>
